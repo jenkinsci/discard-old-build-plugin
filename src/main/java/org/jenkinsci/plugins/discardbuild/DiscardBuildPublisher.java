@@ -418,6 +418,7 @@ public class DiscardBuildPublisher extends Recorder {
 
     /**
      * Discard old build result with logging.
+     * Builds marked to be kept forever are never discarded.
      *
      * @param history  build history to discard
      * @param reason   reason to discard
@@ -425,6 +426,7 @@ public class DiscardBuildPublisher extends Recorder {
      * @throws IOException when deletion failed
      */
     private void discardBuild(Run<?, ?> history, String reason, BuildListener listener) throws IOException {
+        if (history.isKeepLog()) return;
         listener.getLogger().printf("#%d is removed because %s%n", history.getNumber(), reason); // $NON-NLS-1$
         history.delete();
     }
